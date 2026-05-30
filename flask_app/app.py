@@ -9,6 +9,9 @@ es = Elasticsearch(host='es')
 
 app = Flask(__name__)
 
+# Initialize Mapbox token from environment
+MAPBOX_TOKEN = os.environ.get('MAPBOX_TOKEN', '')
+
 
 def load_data_in_es():
     """ creates an index in elasticsearch """
@@ -50,7 +53,7 @@ def check_and_load_index():
 
 @app.route('/')
 def index():
-    return render_template('index.html')
+    return render_template('index.html', mapbox_token=MAPBOX_TOKEN)
 
 
 @app.route('/debug')
@@ -145,7 +148,7 @@ def search():
 
 @app.route('/about')
 def about():
-    return render_template('about.html')
+    return render_template('about.html', mapbox_token=MAPBOX_TOKEN)
 
 @app.route('/menu')
 def menu():
@@ -196,7 +199,7 @@ def menu():
         if request.args.get('format') == 'json':
             return jsonify(result)
             
-        return render_template('menu.html', data=result)
+        return render_template('menu.html', data=result, mapbox_token=MAPBOX_TOKEN)
         
     except Exception as e:
 
@@ -209,7 +212,7 @@ def menu():
         if request.args.get('format') == 'json':
             return jsonify(error_data), 500
             
-        return render_template('menu.html', data=error_data, error=True), 500
+        return render_template('menu.html', data=error_data, error=True, mapbox_token=MAPBOX_TOKEN), 500
 
 @app.route('/health')
 def health():
@@ -268,7 +271,7 @@ def stats():
         if request.args.get('format') == 'json':
             return jsonify(stats_data)
             
-        return render_template('stats.html', data=stats_data)
+        return render_template('stats.html', data=stats_data, mapbox_token=MAPBOX_TOKEN)
     except Exception as e:
         error_data = {
             "status": "failure",
@@ -279,7 +282,7 @@ def stats():
         if request.args.get('format') == 'json':
             return jsonify(error_data), 500
             
-        return render_template('stats.html', data=error_data, error=True), 500
+        return render_template('stats.html', data=error_data, error=True, mapbox_token=MAPBOX_TOKEN), 500
 
 @app.route('/random')
 def random_truck():
@@ -307,7 +310,7 @@ def random_truck():
             if request.args.get('format') == 'json':
                 return jsonify(error_data)
                 
-            return render_template('random.html', data=error_data, error=True)
+            return render_template('random.html', data=error_data, error=True, mapbox_token=MAPBOX_TOKEN)
         
         truck_data = res["hits"]["hits"][0]["_source"]
         
@@ -326,7 +329,7 @@ def random_truck():
         if request.args.get('format') == 'json':
             return jsonify(result)
             
-        return render_template('random.html', data=result)
+        return render_template('random.html', data=result, mapbox_token=MAPBOX_TOKEN)
     except Exception as e:
         error_data = {
             "status": "failure",
@@ -337,7 +340,7 @@ def random_truck():
         if request.args.get('format') == 'json':
             return jsonify(error_data), 500
             
-        return render_template('random.html', data=error_data, error=True), 500
+        return render_template('random.html', data=error_data, error=True, mapbox_token=MAPBOX_TOKEN), 500
 
 @app.route('/filter')
 def filter_trucks():
@@ -353,7 +356,7 @@ def filter_trucks():
         if request.args.get('format') == 'json':
             return jsonify(error_data), 400
             
-        return render_template('filter.html', data=error_data, error=True), 400
+        return render_template('filter.html', data=error_data, error=True, mapbox_token=MAPBOX_TOKEN), 400
     
     try:
         res = es.search(
@@ -397,7 +400,7 @@ def filter_trucks():
         if request.args.get('format') == 'json':
             return jsonify(filter_data)
             
-        return render_template('filter.html', data=filter_data)
+        return render_template('filter.html', data=filter_data, mapbox_token=MAPBOX_TOKEN)
     except Exception as e:
         error_data = {
             "status": "failure",
@@ -408,7 +411,7 @@ def filter_trucks():
         if request.args.get('format') == 'json':
             return jsonify(error_data), 500
             
-        return render_template('filter.html', data=error_data, error=True), 500
+        return render_template('filter.html', data=error_data, error=True, mapbox_token=MAPBOX_TOKEN), 500
 
 if __name__ == "__main__":
     ENVIRONMENT_DEBUG = os.environ.get("DEBUG", False)

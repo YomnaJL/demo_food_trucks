@@ -7,6 +7,12 @@
     <link href='https://fonts.googleapis.com/css?family=Titillium+Web:400,700' rel='stylesheet' type='text/css'>
     <script src='https://api.mapbox.com/mapbox-gl-js/v1.9.1/mapbox-gl.js'></script>
     <link href='https://api.mapbox.com/mapbox-gl-js/v1.9.1/mapbox-gl.css' rel='stylesheet' />
+    <script>
+        // Set Mapbox token from Flask context
+        if (typeof mapboxgl !== 'undefined') {
+            mapboxgl.accessToken = '{{ mapbox_token }}';
+        }
+    </script>
     <link href='/static/styles/main.css' rel='stylesheet' />
     <link rel="stylesheet" href="http://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css" />
     <link rel="apple-touch-icon" sizes="57x57" href="/static/icons/apple-icon-57x57.png">
